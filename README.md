@@ -1,10 +1,44 @@
 # VirtualHire
 
+#### Developed by Mohamad Owaish Khalak
+
 <div align="center">
   <img src="frontend/public/interviewLogo.jpeg" alt="VirtualHire Logo" width="200"/>
 </div>
 
 A modern, real-time video interviewing platform that enables seamless remote technical interviews with built-in code editor support. VirtualHire revolutionizes the way companies conduct technical interviews by providing a comprehensive suite of tools for both interviewers and candidates.
+
+## 🚀 Quick Start
+
+### Prerequisites
+
+- Node.js (v18+)
+- MongoDB (running locally on port 27017)
+
+### Installation
+
+1.  **Clone the repository**
+    ```bash
+    git clone https://github.com/Owaish786/VirtualHire-Remote-Interview-Platform.git
+    cd VirtualHire-Remote-Interview-Platform
+    ```
+
+2.  **Setup Backend**
+    ```bash
+    cd Backend
+    npm install
+    # Ensure MongoDB is running locally
+    npm run dev
+    # Server runs on http://localhost:8011
+    ```
+
+3.  **Setup Frontend**
+    ```bash
+    cd frontend
+    npm install --legacy-peer-deps
+    npm run dev
+    # App runs on http://localhost:5174
+    ```
 
 ## Features
 

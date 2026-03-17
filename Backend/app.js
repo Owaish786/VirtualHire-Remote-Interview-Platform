@@ -6,18 +6,21 @@ const {checkForAuthenticationCookie} = require('./middlewares/authentication')
 const path = require('path')
 const app = express()
 const User = require("./model/user");
-mongoose.connect("mongodb://127.0.0.1:27017/interview").then(()=>console.log("Mongodb Connected.."))
-                                                            .catch(err => console.log("MongoDB Connection error.."));
+require("dotenv").config();
+
+mongoose.connect(process.env.MONGO_URI || "mongodb://127.0.0.1:27017/interview").then(()=>console.log("Mongodb Connected.."))
+                                                            .catch(err => console.log("MongoDB Connection error..", err));
 
 require('./jobs/interviewStatusCron');
 app.use(express.json());
 app.use('/public', express.static('public'))
 app.use(express.urlencoded({ extended: false}));
 app.use(cookieParser());
-require("dotenv").config();
+
+const allowedOrigins = ['http://localhost:5173', 'http://localhost:5174'];
 
 app.use(cors({
-    origin: 'http://localhost:5173', 
+    origin: allowedOrigins,
     credentials: true, 
 }));
 // app.use(checkForAuthenticationCookie("token"));
